@@ -3,5 +3,4 @@
 exec claude-wrapper remote-control \
   --spawn worktree \
   --remote-control-session-name-prefix $(hostname -s) \
-  --permission-mode auto \
   $@

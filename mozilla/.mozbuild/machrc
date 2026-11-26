@@ -3,5 +3,8 @@ is_enabled = true
 is_set_up = true
 is_employee = true
 
+[try]
+pushremote = git@github.com:mozilla-firefox/firefox-dev.git
+
 [runprefs]
 devtools.debugger.prompt-connection=false

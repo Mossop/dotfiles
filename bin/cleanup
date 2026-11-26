@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# Cleans temporary build files from projects that haven't been touched in a month.
+#
+# Usage: cleanup.sh <directory>
+#
+# Each immediate child directory of <directory> is treated as a project. If no
+# file in a project has been modified in the last 30 days then its mise `clean`
+# task is run (if it declares one), all node_modules directories are deleted and
+# `cargo clean` is run for every Cargo.lock found next to a target directory.
+
+set -euo pipefail
+
+if [[ $# -ne 1 || ! -d $1 ]]; then
+  echo "Usage: $(basename "$0") <directory>" >&2
+  exit 1
+fi
+
+root=${1%/}
+total_kb=0
+
+human() {
+  awk -v k="$1" 'BEGIN {
+    split("KiB MiB GiB TiB", u)
+    i = 1
+    while (k >= 1024 && i < 4) { k /= 1024; i++ }
+    printf "%.1f %s", k, u[i]
+  }'
+}
+
+clean_node_modules() {
+  local project=$1 dir
+  while IFS= read -r -d '' dir; do
+    echo "  Removing ${dir#"$root"/}"
+    rm -rf "$dir"
+  done < <(find "$project" -type d -name node_modules -prune -print0)
+}
+
+clean_mise() {
+  local project=$1 real
+  command -v mise >/dev/null || return 0
+  real=$(realpath "$project")
+  # Only run a clean task declared by the project, not a global or parent one.
+  mise -C "$project" tasks ls --json </dev/null 2>/dev/null |
+    jq -e --arg p "$real/" 'any(.[]; .name == "clean" and (.source | startswith($p)))' >/dev/null ||
+    return 0
+  echo "  Running mise clean task"
+  mise -C "$project" run --quiet clean </dev/null >/dev/null ||
+    echo "  mise clean task failed in ${project#"$root"/}" >&2
+}
+
+clean_cargo() {
+  local project=$1 lock dir
+  while IFS= read -r -d '' lock; do
+    dir=$(dirname "$lock")
+    [[ -f $dir/Cargo.toml && -d $dir/target ]] || continue
+    echo "  Running cargo clean in ${dir#"$root"/}"
+    cargo clean --quiet --manifest-path "$dir/Cargo.toml" ||
+      echo "  cargo clean failed in ${dir#"$root"/}" >&2
+  done < <(find "$project" \( -name node_modules -o -name target \) -prune -o -type f -name Cargo.lock -print0)
+}
+
+for project in "$root"/*/; do
+  project=${project%/}
+
+  # Skip anything touched in the last 30 days.
+  if [[ -n $(find "$project" -type f -mtime -30 -print -quit) ]]; then
+    continue
+  fi
+
+  before=$(du -sk "$project" | cut -f1)
+  output=$(
+    clean_mise "$project"
+    clean_node_modules "$project"
+    clean_cargo "$project"
+  )
+  after=$(du -sk "$project" | cut -f1)
+
+  if [[ -n $output ]]; then
+    freed=$((before - after))
+    total_kb=$((total_kb + freed))
+    echo "Cleaned ${project#"$root"/} ($(human "$freed") recovered)"
+    echo "$output"
+  fi
+done
+
+echo "Total disk space recovered: $(human "$total_kb")"

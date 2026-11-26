@@ -1,5 +1,6 @@
 /.venv
 /.mise.toml
+/.miserc.toml
 /.jj
 /*.code-workspace
 /CLAUDE.local.md
