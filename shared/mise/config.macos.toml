@@ -37,6 +37,9 @@ paths = [
 [bootstrap.user]
 login_shell = "/opt/homebrew/bin/bash"
 
+[bootstrap.macos]
+command_line_tools = true
+
 [bootstrap.macos.dock]
 autohide = true
 show_recents = false
@@ -44,11 +47,13 @@ magnification = true
 mru_spaces = false
 
 [bootstrap.macos.finder]
-show_all_files = true
+show_all_files = false
 show_pathbar = false
 show_status_bar = false
 sort_folders_first = true
 preferred_view_style = "icon"
+show_extensions_warning = false
+save_new_documents_to_cloud = false
 
 [bootstrap.macos.keyboard]
 key_repeat = 2
