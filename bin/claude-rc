@@ -1,6 +1,11 @@
 #! /bin/bash
 
+HOSTNAME=$(hostname -s)
+PWD=$(pwd)
+DIRNAME=$(basename $PWD)
+
 exec claude-wrapper remote-control \
   --spawn worktree \
-  --remote-control-session-name-prefix $(hostname -s) \
+  --permission-mode auto \
+  --remote-control-session-name-prefix "$HOSTNAME-$DIRNAME" \
   $@

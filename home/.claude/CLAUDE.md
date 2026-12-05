@@ -8,6 +8,7 @@
 - Use the Edit tool to modify files - don't write custom python scripts.
 - Use `jq` to query JSON rather than writing a throwaway Python script.
 - When I ask to review something with lrv you need to run lrv in the background and give me the url it prints out after opening as the sandbox does not allow lrv to automatically open the url in the browser.
+- Even if running on macOS sed and other similar tools in the PATH are the GNU variants
 
 ## Version control
 
@@ -15,6 +16,7 @@
 - I prefer to modify version control myself so unless I have specifically asked you never commit or squash the changes you have made into the repository.
 - When modifying existing changes in jj prefer to `jj new <change>` instead of `jj edit <change>` so I can inspect the changes you make before we squash them.
 - Revert by committing a revert on top of existing history. Never `git reset` or `jj abandon`.
+- When I ask you to push just run `jj push`. If I ask you to update from the remote just run `jj update`.
 
 ## Rust
 
