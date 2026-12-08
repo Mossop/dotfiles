@@ -7,7 +7,7 @@ name=$(jq -r '.name' <<< "$input")
 if root=$(jj root 2>/dev/null) && [ -d "$root/.jj" ]; then
   dir="$root/.jj/ws/$name"
   mkdir -p "$(dirname "$dir")"
-  jj workspace add --name "$name" "$dir" >&2
+  jj workspace add --name "$name" -r main "$dir" >&2
 else
   common=$(git rev-parse --path-format=absolute --git-common-dir)
   dir="$common/ws/$name"

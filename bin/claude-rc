@@ -5,7 +5,8 @@ PWD=$(pwd)
 DIRNAME=$(basename $PWD)
 
 exec claude-wrapper remote-control \
-  --spawn worktree \
+  --spawn same-dir \
   --permission-mode auto \
+  --no-create-session-in-dir \
   --remote-control-session-name-prefix "$HOSTNAME-$DIRNAME" \
   $@

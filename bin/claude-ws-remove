@@ -1,10 +1,14 @@
 #!/bin/bash
 input=$(cat)
+log="$HOME/.claude/ws-remove.log"
+echo "$(date '+%F %T') input: $input" >> "$log"
+exec 2> >(tee -a "$log" >&2)
+trap 'status=$?; echo "$(date "+%F %T") exit: $status" >> "$log"' EXIT
 dir=$(jq -r '.worktree_path' <<< "$input")
 
 if [ -d "$dir/.jj" ]; then
-  name=$(basename "$dir" | sed 's/.*-//')
-  jj -R "${dir%/.jj/ws/*}" workspace forget "$name" && rm -rf "$dir"
+  name=$(basename "$dir")
+  jj -R "${dir%/.jj/ws/*}" workspace remove "$name"
 else
   common=$(git -C "$dir" rev-parse --path-format=absolute --git-common-dir)
   git --git-dir="$common" worktree remove --force "$dir"
