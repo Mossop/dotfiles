@@ -1,9 +1,5 @@
 #! /bin/bash
 
-HOSTNAME=$(hostname -s)
-PWD=$(pwd)
-DIRNAME=$(basename $PWD)
-
 exec claude-wrapper remote-control \
   --spawn same-dir \
   --permission-mode auto \
