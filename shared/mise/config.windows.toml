@@ -1,3 +1,7 @@
+[env]
+CLAUDE_CODE_USE_POWERSHELL_TOOL = "0"
+CLAUDE_CODE_GIT_BASH_PATH = "C:\\mozilla-build\\msys2\\usr\\bin\\bash.exe"
+
 [settings]
 windows_default_inline_shell_args = "C:\\mozilla-build\\msys2\\usr\\bin\\bash.exe -c"
 
