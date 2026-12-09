@@ -1,5 +1,8 @@
 --when.platforms = ["windows"]
 
+[git]
+executable-path = "C:\\mozilla-build\\msys2\\mingw64\\bin\\git.exe"
+
 [aliases]
 br = ["util", "exec", "--", "C:\\mozilla-build\\msys2\\usr\\bin\\bash.exe", "jj-bookmark-rebase"]
 update = ["util", "exec", "--", "C:\\mozilla-build\\msys2\\usr\\bin\\bash.exe", "jj-update"]
