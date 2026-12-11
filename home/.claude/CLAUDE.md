@@ -4,9 +4,6 @@
 
 - If a `mise.toml` is present, use mise tasks instead of npm/cargo directly. Run `mise tasks` to see what is available.
 - Don't `cd`. direnv and mise change the environment per-directory, so you end up with unexpected env vars in scope. Pass the target directory to the command instead. If you genuinely must cd, do it in a subshell.
-- Use the Read tool to read files — not `cat`, `sed`, `head`, or `tail`.
-- Use the Edit tool to modify files - don't write custom python scripts.
-- Use `jq` to query JSON rather than writing a throwaway Python script.
 - When I ask to review something with lrv you need to run lrv in the background and give me the url it prints out after opening as the sandbox does not allow lrv to automatically open the url in the browser.
 - Even if running on macOS sed and other similar tools in the PATH are the GNU variants
 
