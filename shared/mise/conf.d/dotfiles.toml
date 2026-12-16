@@ -4,6 +4,7 @@
 "~/.ssh/config/shared" = { block = "Include \"conf.d/*.conf\"" }
 
 "~/.claude/CLAUDE.md" = { mode = "copy" }
+"~/.claude/skills/masterplan/SKILL.md" = { mode = "copy" }
 "~/.claude/settings.json/shared" = { merge = true, template = "tera" }
 "~/.config/git/config" = { mode = "copy" }
 "~/.config/git/ignore" = { mode = "copy" }
@@ -19,6 +20,7 @@ mode = "copy"
 
 [dotfile_groups.mozilla.entries]
 "~/.claude-mozilla/CLAUDE.md" = { mode = "copy", source = "../home/.claude/CLAUDE.md" }
+"~/.claude-mozilla/skills/masterplan/SKILL.md" = { mode = "copy", source = "../home/.claude/skills/masterplan/SKILL.md" }
 "~/.claude-mozilla/settings.json/shared" = { merge = true, template = "tera", source = "../home/.claude/settings.json" }
 "~/.moz-phab-config/config" = { merge = true, format = "ini" }
 "~/.mozbuild/machrc" = { mode = "copy" }
