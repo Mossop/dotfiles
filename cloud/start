@@ -2,3 +2,4 @@
 
 echo "export CI=1" >> $CLAUDE_ENV_FILE
 ~/.local/bin/mise activate bash --shims >> $CLAUDE_ENV_FILE
+mise -C ${CLAUDE_PROJECT_DIR} up

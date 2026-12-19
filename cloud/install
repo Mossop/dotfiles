@@ -1,0 +1,5 @@
+#! /bin/bash
+
+mkdir -p ~/.claude
+cp $DOTFILES/home/.claude/CLAUDE.md ~/.claude
+cp $DOTFILES/cloud/.claude/settings.json ~/.claude

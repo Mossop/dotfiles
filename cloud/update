@@ -1,0 +1,8 @@
+#! /bin/bash
+
+export DOTFILES="~/.dotfiles"
+git -C $DOTFILES pull
+
+. $DOTFILES/cloud/install
+
+exec $DOTFILES/cloud/start
