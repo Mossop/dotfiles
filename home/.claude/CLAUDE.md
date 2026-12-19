@@ -12,13 +12,14 @@
 
 - When a `.jj` directory exists in the root of the source tree use `jj` for version control instead of git.
 - I prefer to modify version control myself so unless I have specifically asked you never commit or squash the changes you have made into the repository.
-- When modifying existing changes in jj prefer to `jj new <change>` instead of `jj edit <change>` so I can inspect the changes you make before we squash them.
 - Revert by committing a revert on top of existing history. Never `git reset` or `jj abandon`.
-- When I ask you to push just run `jj push`. If I ask you to update from the remote just run `jj update`.
+- When using jj:
+  - When modifying existing changes prefer to `jj new <change>` instead of `jj edit <change>` so I can inspect the changes you make before we squash them.
+  - When I ask you to push just run `jj push`. If I ask you to update from the remote just run `jj update`.
 
 ## Rust
 
-- Never widen visibility (`pub`, `pub(crate)`) without asking — that is a public API change.
+- Never widen visibility (`pub`) in a way that changes the public API of a crate without asking.
 
 ## JavaScript
 
