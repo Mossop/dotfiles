@@ -9,6 +9,4 @@ eval "$(curl -fsSL https://raw.githubusercontent.com/$DOTSOURCE/refs/heads/main/
 
 mkdir -p ~/.claude
 cp $DOTFILES/home/.claude/CLAUDE.md ~/.claude
-
-echo "eval \"\$($MISE activate bash --shims)\"" > ~/.bashrc
-echo ". $DOTFILES/scripts/cloud_startup" >> ~/.bashrc
+cp $DOTFILES/cloud/.claude/settings.json ~/.claude

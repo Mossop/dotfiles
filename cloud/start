@@ -1,0 +1,4 @@
+#! /bin/bash
+
+echo "export CI=1" >> $CLAUDE_ENV_FILE
+~/.local/bin/mise activate bash --shims >> $CLAUDE_ENV_FILE

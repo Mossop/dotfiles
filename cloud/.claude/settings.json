@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "command": "${HOME}/.dotfiles/cloud/start",
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  }
+}
