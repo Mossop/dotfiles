@@ -10,3 +10,19 @@ binstall = true
 
 [tasks."dotfiles:update"]
 run = ["git -C {{ vars.DOTFILES }} pull", "{{ vars.DOTFILES }}/cloud/install"]
+
+[tasks.tailnet]
+tools = { tailscale = "1.106.6" }
+hide = true
+run = [
+  # `version --daemon` fails unless tailscaled is answering on the socket.
+  "tailscale --socket=/tmp/ts.sock version --daemon >/dev/null 2>&1 || tailscaled --tun=userspace-networking --statedir=/tmp/ts --socket=/tmp/ts.sock >/tmp/ts.log 2>&1 &",
+  "until tailscale --socket=/tmp/ts.sock version --daemon >/dev/null 2>&1; do sleep 0.2; done",
+  "tailscale --socket=/tmp/ts.sock up --authkey=$TS_KEY",
+]
+
+[tasks.funnel]
+tools = { tailscale = "1.106.6" }
+hide = true
+depends = ["tailnet"]
+run = ["tailscale --socket=/tmp/ts.sock serve --bg $@"]
