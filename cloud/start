@@ -1,5 +1,10 @@
 #! /bin/bash
 
+export DOTFILES="~/.dotfiles"
+
+export MISE_CONFIG_DIR="$DOTFILES/.config/mise"
+
 echo "export CI=1" >> $CLAUDE_ENV_FILE
+echo "export MISE_CONFIG_DIR=\"$DOTFILES/.config/mise\"" >> $CLAUDE_ENV_FILE
 ~/.local/bin/mise activate bash --shims >> $CLAUDE_ENV_FILE
 mise -C ${CLAUDE_PROJECT_DIR} up

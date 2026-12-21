@@ -1,0 +1,12 @@
+[vars]
+DOTFILES = "{{ config_source | dirname | dirname | dirname | dirname }}"
+
+[settings]
+experimental = true
+auto_install = true
+
+[settings.cargo]
+binstall = true
+
+[tasks."dotfiles:update"]
+run = ["git -C {{ vars.DOTFILES }} pull", "{{ vars.DOTFILES }}/cloud/install"]
