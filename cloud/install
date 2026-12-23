@@ -2,4 +2,5 @@
 
 mkdir -p ~/.claude
 cp $DOTFILES/home/.claude/CLAUDE.md ~/.claude
+cat $DOTFILES/cloud/.claude/CLAUDE.md >> ~/.claude/CLAUDE.md
 cp $DOTFILES/cloud/.claude/settings.json ~/.claude
